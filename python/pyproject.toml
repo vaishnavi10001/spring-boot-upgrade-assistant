@@ -1,0 +1,16 @@
+[project]
+name = "upgrade-agent"
+version = "0.0.1"
+description = "Agent that plans Spring Boot 3 to 4 upgrades"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=9.2"]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

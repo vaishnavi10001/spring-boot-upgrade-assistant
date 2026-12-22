@@ -2,15 +2,28 @@
 
 An AI agent that plans Spring Boot 3 to 4 upgrades, with a source for every step.
 
-**Status:** early development. The Java and Python projects build and run their
-tests, but there is no upgrade analysis yet.
+**Status:** early development. The Java code can read a project's `pom.xml` and
+work out its dependency versions, but there is no command to run it yet and no
+upgrade analysis.
 
 ## Layout
 
-- `java/`: will hold the `pom.xml` parser, version gap report and MCP server
+- `java/`: holds the `pom.xml` parser; will hold the version gap report and MCP
+  server
 - `python/`: will hold the agent, command line, retrieval and evals
 
 The two sides are separate builds and will talk only through MCP.
+
+## Reading a project safely
+
+The parser treats every project as untrusted. It only reads files inside the
+project folder, never runs Maven, never uses the network, and refuses XML with a
+`DOCTYPE`.
+
+It reads the root `pom.xml` and any parent POMs stored in the project. When a
+version can't be found there, it reports it as unknown with a reason. It lists
+submodules, profiles and imported version lists (BOMs), but does not read or
+apply them.
 
 ## Setup
 

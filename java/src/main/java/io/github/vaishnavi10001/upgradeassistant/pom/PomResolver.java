@@ -2,6 +2,7 @@ package io.github.vaishnavi10001.upgradeassistant.pom;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -10,6 +11,11 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeMap;
+import org.apache.maven.model.Build;
+import org.apache.maven.model.Model;
+import org.apache.maven.model.Parent;
+import org.apache.maven.model.Profile;
 import org.springframework.stereotype.Component;
 
 /**
@@ -31,23 +37,23 @@ public class PomResolver {
                 () -> new PomException("No pom.xml inside the project folder: " + projectFolder));
 
         Lineage lineage = readLineage(files, rootPom);
-        RawPom root = lineage.poms().getFirst().pom();
+        Model root = lineage.poms().getFirst().pom();
         PropertyResolver properties = new PropertyResolver(mergeProperties(lineage.poms()));
 
         Map<Key, Version> managed = new HashMap<>();
         Map<Key, ExternalPom> boms = new LinkedHashMap<>();
         for (SourcePom source : lineage.poms()) {
             Map<Key, Version> managedHere = new HashMap<>();
-            for (RawPom.Entry entry : source.pom().managedDependencies()) {
+            for (org.apache.maven.model.Dependency entry : managedDependencies(source.pom())) {
                 Key key = Key.of(entry, properties);
-                if ("import".equals(entry.scope()) && "pom".equals(key.type())) {
+                if ("import".equals(entry.getScope()) && "pom".equals(key.type())) {
                     boms.putIfAbsent(key, new ExternalPom(key.groupId(), key.artifactId(),
-                            version(entry.version(), "import in " + source.name(), properties),
+                            version(entry.getVersion(), "import in " + source.name(), properties),
                             "imported version lists are not read"));
                 } else {
                     // As in Maven, the last entry wins within one POM.
                     managedHere.put(key,
-                            version(entry.version(), "dependency management in " + source.name(), properties));
+                            version(entry.getVersion(), "dependency management in " + source.name(), properties));
                 }
             }
             // Nearest POM first, so the child's entry wins over its parent's.
@@ -56,54 +62,57 @@ public class PomResolver {
         }
 
         Optional<ExternalPom> missingParent = lineage.missing().map(missing -> new ExternalPom(
-                missing.parent().groupId(), missing.parent().artifactId(),
-                version(missing.parent().version(), "parent of " + missing.child(), properties), missing.why()));
+                missing.parent().getGroupId(), missing.parent().getArtifactId(),
+                version(missing.parent().getVersion(), "parent of " + missing.child(), properties), missing.why()));
         Version undeclared = new Version.Unknown(Version.Reason.NOT_DECLARED,
                 undeclaredDetail(missingParent, !boms.isEmpty()));
 
         Map<Key, Dependency> dependencies = new LinkedHashMap<>();
         // Furthest parent first, so later entries from the child replace inherited ones.
         for (SourcePom source : lineage.poms().reversed()) {
-            for (RawPom.Entry entry : source.pom().dependencies()) {
+            for (org.apache.maven.model.Dependency entry : source.pom().getDependencies()) {
                 Key key = Key.of(entry, properties);
-                Version version = entry.version() == null
+                Version version = isBlank(entry.getVersion())
                         ? managed.getOrDefault(key, undeclared)
-                        : version(entry.version(), "dependency in " + source.name(), properties);
+                        : version(entry.getVersion(), "dependency in " + source.name(), properties);
                 dependencies.put(key,
                         new Dependency(key.groupId(), key.artifactId(), key.type(), key.classifier(), version));
             }
         }
 
         return new PomReport(
-                root.effectiveGroupId() == null ? "" : properties.resolveOrKeep(root.effectiveGroupId()),
-                properties.resolveOrKeep(root.artifactId()),
-                version(root.effectiveVersion(), "project version", properties),
+                groupId(root) == null ? "" : properties.resolveOrKeep(groupId(root)),
+                properties.resolveOrKeep(root.getArtifactId()),
+                version(version(root), "project version", properties),
+                resolvedProperties(lineage.poms(), properties),
+                compilerSettings(lineage.poms(), properties),
                 List.copyOf(dependencies.values()),
                 missingParent,
                 List.copyOf(boms.values()),
-                root.modules(),
-                lineage.poms().stream().flatMap(source -> source.pom().profiles().stream()).distinct().toList());
+                List.copyOf(root.getModules()),
+                lineage.poms().stream().flatMap(source -> source.pom().getProfiles().stream().map(Profile::getId)).distinct().toList());
     }
 
     private Lineage readLineage(ProjectFiles files, Path rootPom) {
         List<SourcePom> poms = new ArrayList<>();
         Set<Path> visited = new LinkedHashSet<>();
         Path file = rootPom;
-        RawPom pom = reader.read(files.read(file), files.name(file));
+        Model pom = reader.read(files.read(file), files.name(file));
         while (true) {
             visited.add(file);
             poms.add(new SourcePom(files.name(file), pom));
-            RawPom.Parent parent = pom.parent();
+            Parent parent = pom.getParent();
             if (parent == null) {
                 return new Lineage(poms, Optional.empty());
             }
-            String path = parent.relativePath() == null ? "../pom.xml" : parent.relativePath();
-            Optional<Path> parentFile = path.isEmpty() ? Optional.empty() : files.findPom(file.getParent(), path);
+            // The library fills in Maven's default, ../pom.xml. Empty means "do not look locally".
+            String path = parent.getRelativePath();
+            Optional<Path> parentFile = isBlank(path) ? Optional.empty() : files.findPom(file.getParent(), path);
             if (parentFile.isEmpty()) {
                 return new Lineage(poms, Optional.of(
                         new Missing(parent, files.name(file), "not found inside the project folder")));
             }
-            RawPom parentPom = reader.read(files.read(parentFile.get()), files.name(parentFile.get()));
+            Model parentPom = reader.read(files.read(parentFile.get()), files.name(parentFile.get()));
             if (!matches(parent, parentPom)) {
                 return new Lineage(poms, Optional.of(new Missing(parent, files.name(file),
                         files.name(parentFile.get()) + " has a different group, name or version")));
@@ -116,25 +125,77 @@ public class PomResolver {
         }
     }
 
-    private static boolean matches(RawPom.Parent expected, RawPom actual) {
-        return Objects.equals(expected.groupId(), actual.effectiveGroupId())
-                && Objects.equals(expected.artifactId(), actual.artifactId())
-                && Objects.equals(expected.version(), actual.effectiveVersion());
+    private static List<org.apache.maven.model.Dependency> managedDependencies(Model pom) {
+        return pom.getDependencyManagement() == null ? List.of() : pom.getDependencyManagement().getDependencies();
+    }
+
+    /** The POM's own group, or the one it inherits. */
+    private static String groupId(Model pom) {
+        return isBlank(pom.getGroupId()) && pom.getParent() != null
+                ? pom.getParent().getGroupId() : pom.getGroupId();
+    }
+
+    private static String version(Model pom) {
+        return isBlank(pom.getVersion()) && pom.getParent() != null
+                ? pom.getParent().getVersion() : pom.getVersion();
+    }
+
+    private static boolean isBlank(String text) {
+        return text == null || text.isBlank();
+    }
+
+    private static boolean matches(Parent expected, Model actual) {
+        return Objects.equals(expected.getGroupId(), groupId(actual))
+                && Objects.equals(expected.getArtifactId(), actual.getArtifactId())
+                && Objects.equals(expected.getVersion(), version(actual));
     }
 
     private static Map<String, String> mergeProperties(List<SourcePom> poms) {
         Map<String, String> merged = new HashMap<>();
-        poms.reversed().forEach(source -> merged.putAll(source.pom().properties()));
-        RawPom root = poms.getFirst().pom();
-        putIfAbsent(merged, "project.groupId", root.effectiveGroupId());
-        putIfAbsent(merged, "project.artifactId", root.artifactId());
-        putIfAbsent(merged, "project.version", root.effectiveVersion());
-        if (root.parent() != null) {
-            putIfAbsent(merged, "project.parent.groupId", root.parent().groupId());
-            putIfAbsent(merged, "project.parent.artifactId", root.parent().artifactId());
-            putIfAbsent(merged, "project.parent.version", root.parent().version());
+        poms.reversed().forEach(source -> source.pom().getProperties()
+                .forEach((name, value) -> merged.put((String) name, (String) value)));
+        Model root = poms.getFirst().pom();
+        putIfAbsent(merged, "project.groupId", groupId(root));
+        putIfAbsent(merged, "project.artifactId", root.getArtifactId());
+        putIfAbsent(merged, "project.version", version(root));
+        if (root.getParent() != null) {
+            putIfAbsent(merged, "project.parent.groupId", root.getParent().getGroupId());
+            putIfAbsent(merged, "project.parent.artifactId", root.getParent().getArtifactId());
+            putIfAbsent(merged, "project.parent.version", root.getParent().getVersion());
         }
         return merged;
+    }
+
+    private static Map<String, Version> resolvedProperties(List<SourcePom> poms, PropertyResolver properties) {
+        Map<String, Version> resolved = new TreeMap<>();
+        for (SourcePom source : poms) {
+            source.pom().getProperties().forEach((name, value) -> resolved.computeIfAbsent((String) name,
+                    key -> properties.resolve((String) value, "property " + key + " in " + source.name())));
+        }
+        return Collections.unmodifiableMap(resolved);
+    }
+
+    private static CompilerSettings compilerSettings(List<SourcePom> poms, PropertyResolver properties) {
+        Optional<Version> release = Optional.empty();
+        Optional<Version> source = Optional.empty();
+        boolean unclear = false;
+        // As in Maven, every POM's own plugin settings win over any plugin management.
+        for (boolean isManaged : new boolean[] {false, true}) {
+            for (SourcePom pom : poms) {
+                Build build = pom.pom().getBuild();
+                CompilerPlugin compiler = CompilerPlugin.in(
+                        isManaged && build != null ? build.getPluginManagement() : build);
+                String origin = "compiler plugin in " + pom.name();
+                if (release.isEmpty() && compiler.release() != null) {
+                    release = Optional.of(properties.resolve(compiler.release(), origin));
+                }
+                if (source.isEmpty() && compiler.source() != null) {
+                    source = Optional.of(properties.resolve(compiler.source(), origin));
+                }
+                unclear |= compiler.unclear();
+            }
+        }
+        return new CompilerSettings(release, source, unclear);
     }
 
     private static void putIfAbsent(Map<String, String> map, String key, String value) {
@@ -144,7 +205,7 @@ public class PomResolver {
     }
 
     private static Version version(String text, String source, PropertyResolver properties) {
-        if (text == null) {
+        if (isBlank(text)) {
             return new Version.Unknown(Version.Reason.NOT_DECLARED, "no version is set");
         }
         Version version = properties.resolve(text, source);
@@ -173,19 +234,19 @@ public class PomResolver {
 
     /** What Maven uses to match a dependency with its managed version. */
     private record Key(String groupId, String artifactId, String type, String classifier) {
-        static Key of(RawPom.Entry entry, PropertyResolver properties) {
+        static Key of(org.apache.maven.model.Dependency entry, PropertyResolver properties) {
             return new Key(
-                    properties.resolveOrKeep(entry.groupId()),
-                    properties.resolveOrKeep(entry.artifactId()),
-                    entry.type() == null ? "jar" : properties.resolveOrKeep(entry.type()),
-                    entry.classifier() == null ? "" : properties.resolveOrKeep(entry.classifier()));
+                    properties.resolveOrKeep(entry.getGroupId()),
+                    properties.resolveOrKeep(entry.getArtifactId()),
+                    isBlank(entry.getType()) ? "jar" : properties.resolveOrKeep(entry.getType()),
+                    isBlank(entry.getClassifier()) ? "" : properties.resolveOrKeep(entry.getClassifier()));
         }
     }
 
-    private record SourcePom(String name, RawPom pom) {
+    private record SourcePom(String name, Model pom) {
     }
 
-    private record Missing(RawPom.Parent parent, String child, String why) {
+    private record Missing(Parent parent, String child, String why) {
     }
 
     /** The root POM followed by its local parents, nearest first. */

@@ -221,8 +221,22 @@ class PomResolverTests {
                 + "<groupId>g</groupId><artifactId>app</artifactId><version>&x;</version></project>");
         assertThatThrownBy(() -> resolver.resolve(project))
                 .isInstanceOf(PomException.class)
-                .hasMessageContaining("DOCTYPE")
                 .hasMessageNotContaining("TOP-SECRET");
+    }
+
+    @Test
+    void entitiesThatGrowExponentiallyAreRefused() throws IOException {
+        write("pom.xml", "<!DOCTYPE project [<!ENTITY a \"ha\"><!ENTITY b \"&a;&a;&a;&a;&a;\">"
+                + "<!ENTITY c \"&b;&b;&b;&b;&b;\">]><project><artifactId>&c;</artifactId></project>");
+        assertError("could not be read as a POM");
+    }
+
+    @Test
+    void deeplyNestedPluginSettingsAreHandled() throws IOException {
+        pom("pom.xml", "<build><plugins><plugin><artifactId>maven-compiler-plugin</artifactId><configuration>"
+                + "<compilerArgs>" + "<a>".repeat(50_000) + "</a>".repeat(50_000)
+                + "</compilerArgs></configuration></plugin></plugins></build>" + dependencies(dependency("lib", "1")));
+        assertKnown("lib", "1", "dependency in pom.xml");
     }
 
     @Test
@@ -238,7 +252,7 @@ class PomResolverTests {
         try {
             write("pom.xml", "<!DOCTYPE project SYSTEM \"http://localhost:" + server.getAddress().getPort()
                     + "/x.dtd\"><project><artifactId>app</artifactId></project>");
-            assertError("DOCTYPE");
+            assertThat(resolver.resolve(project).artifactId()).isEqualTo("app");
             assertThat(requests).hasValue(0);
         } finally {
             server.stop(0);
@@ -278,13 +292,19 @@ class PomResolverTests {
     void deeplyNestedXmlIsAnError() throws IOException {
         write("pom.xml", "<project><artifactId>" + "<a>".repeat(50_000) + "</a>".repeat(50_000)
                 + "</artifactId></project>");
-        assertError("could not be read as XML");
+        assertError("could not be read as a POM");
     }
 
     @Test
     void largeFileIsAnError() throws IOException {
         write("pom.xml", "<project><artifactId>app</artifactId></project>" + " ".repeat(ProjectFiles.MAX_BYTES));
         assertError("larger than 1 MB");
+    }
+
+    @Test
+    void unknownTagIsIgnored() throws IOException {
+        pom("pom.xml", "<newTag/>" + dependencies(dependency("lib", "1")));
+        assertKnown("lib", "1", "dependency in pom.xml");
     }
 
     @Test

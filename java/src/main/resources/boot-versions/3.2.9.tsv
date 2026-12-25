@@ -1,0 +1,237 @@
+biz.aQute.bnd	6.4.1	imported		biz.aQute.bnd.annotation
+ch.qos.logback	1.4.14	own	logback.version	logback-access logback-classic logback-core
+co.elastic.clients	8.10.4	own	elasticsearch-client.version	elasticsearch-java
+com.couchbase.client	3.4.11	own	couchbase-client.version	java-client
+com.datastax.oss	1.5.1	imported	cassandra-driver.version	native-protocol
+com.datastax.oss	25.1-jre-graal-sub-1	imported	cassandra-driver.version	java-driver-shaded-guava
+com.datastax.oss	4.17.0	imported	cassandra-driver.version	java-driver-core-shaded java-driver-mapper-processor java-driver-mapper-runtime java-driver-metrics-micrometer java-driver-metrics-microprofile java-driver-query-builder java-driver-test-infra
+com.datastax.oss	4.17.0	own	cassandra-driver.version	java-driver-core
+com.fasterxml	1.6.0	own	classmate.version	classmate
+com.fasterxml.jackson.core	2.15.4	imported	jackson-bom.version	jackson-annotations jackson-core jackson-databind
+com.fasterxml.jackson.dataformat	2.15.4	imported	jackson-bom.version	jackson-dataformat-avro jackson-dataformat-cbor jackson-dataformat-csv jackson-dataformat-ion jackson-dataformat-properties jackson-dataformat-protobuf jackson-dataformat-smile jackson-dataformat-toml jackson-dataformat-xml jackson-dataformat-yaml
+com.fasterxml.jackson.datatype	2.15.4	imported	jackson-bom.version	jackson-datatype-eclipse-collections jackson-datatype-guava jackson-datatype-hibernate4 jackson-datatype-hibernate5 jackson-datatype-hibernate5-jakarta jackson-datatype-hibernate6 jackson-datatype-hppc jackson-datatype-jakarta-jsonp jackson-datatype-jaxrs jackson-datatype-jdk8 jackson-datatype-joda jackson-datatype-joda-money jackson-datatype-json-org jackson-datatype-jsr310 jackson-datatype-jsr353 jackson-datatype-pcollections
+com.fasterxml.jackson.jakarta.rs	2.15.4	imported	jackson-bom.version	jackson-jakarta-rs-base jackson-jakarta-rs-cbor-provider jackson-jakarta-rs-json-provider jackson-jakarta-rs-smile-provider jackson-jakarta-rs-xml-provider jackson-jakarta-rs-yaml-provider
+com.fasterxml.jackson.jaxrs	2.15.4	imported	jackson-bom.version	jackson-jaxrs-base jackson-jaxrs-cbor-provider jackson-jaxrs-json-provider jackson-jaxrs-smile-provider jackson-jaxrs-xml-provider jackson-jaxrs-yaml-provider
+com.fasterxml.jackson.jr	2.15.4	imported	jackson-bom.version	jackson-jr-all jackson-jr-annotation-support jackson-jr-objects jackson-jr-retrofit2 jackson-jr-stree
+com.fasterxml.jackson.module	2.15.4	imported	jackson-bom.version	jackson-module-afterburner jackson-module-blackbird jackson-module-guice jackson-module-jakarta-xmlbind-annotations jackson-module-jaxb-annotations jackson-module-jsonSchema jackson-module-jsonSchema-jakarta jackson-module-kotlin jackson-module-mrbean jackson-module-no-ctor-deser jackson-module-osgi jackson-module-parameter-names jackson-module-paranamer jackson-module-scala_2.11 jackson-module-scala_2.12 jackson-module-scala_2.13 jackson-module-scala_3
+com.github.ben-manes.caffeine	3.1.8	own	caffeine.version	caffeine guava jcache simulator
+com.github.mxab.thymeleaf.extras	2.0.1	own	thymeleaf-extras-data-attribute.version	thymeleaf-extras-data-attribute
+com.github.spotbugs	4.7.3	imported		spotbugs-annotations
+com.google.code.gson	2.10.1	own	gson.version	gson
+com.graphql-java	21.5	own	graphql-java.version	graphql-java
+com.h2database	2.2.224	own	h2.version	h2
+com.hazelcast	5.3.8	own	hazelcast.version	hazelcast hazelcast-spring
+com.ibm.db2	11.5.9.0	own	db2-jdbc.version	jcc
+com.jayway.jsonpath	2.9.0	own	json-path.version	json-path json-path-assert
+com.microsoft.sqlserver	12.4.2.jre11	own	mssql-jdbc.version	mssql-jdbc
+com.mysql	8.3.0	own	mysql.version	mysql-connector-j
+com.oracle.database.ha	21.9.0.0	own	oracle-database.version	ons simplefan
+com.oracle.database.jdbc	21.9.0.0	own	oracle-database.version	ojdbc11 ojdbc11-production ojdbc8 ojdbc8-production rsi ucp ucp11
+com.oracle.database.jdbc.debug	21.9.0.0	own	oracle-database.version	ojdbc11-debug ojdbc11-observability-debug ojdbc11_g ojdbc11dms_g ojdbc8-debug ojdbc8-observability-debug ojdbc8_g ojdbc8dms_g
+com.oracle.database.nls	21.9.0.0	own	oracle-database.version	orai18n
+com.oracle.database.observability	21.9.0.0	own	oracle-database.version	dms ojdbc11-observability ojdbc11dms ojdbc8-observability ojdbc8dms
+com.oracle.database.r2dbc	1.1.1	own	oracle-r2dbc.version	oracle-r2dbc
+com.oracle.database.security	21.9.0.0	own	oracle-database.version	oraclepki osdt_cert osdt_core
+com.oracle.database.xml	21.9.0.0	own	oracle-database.version	xdb xmlparserv2
+com.querydsl	5.0.0	imported	querydsl.version	querydsl-apt querydsl-codegen querydsl-codegen-utils querydsl-collections querydsl-core querydsl-guava querydsl-hibernate-search querydsl-jdo querydsl-jpa querydsl-jpa-codegen querydsl-kotlin querydsl-kotlin-codegen querydsl-lucene3 querydsl-lucene4 querydsl-lucene5 querydsl-mongodb querydsl-scala querydsl-spatial querydsl-sql querydsl-sql-codegen querydsl-sql-spatial querydsl-sql-spring
+com.rabbitmq	0.14.0	own	rabbit-stream-client.version	stream-client
+com.rabbitmq	5.19.0	own	rabbit-amqp-client.version	amqp-client
+com.samskivert	1.15	own	jmustache.version	jmustache
+com.sendgrid	4.9.3	own	sendgrid.version	sendgrid-java
+com.squareup.okhttp3	4.12.0	imported	okhttp.version	logging-interceptor mockwebserver okcurl okhttp okhttp-brotli okhttp-dnsoverhttps okhttp-sse okhttp-tls okhttp-urlconnection
+com.sun.istack	4.1.2	imported	glassfish-jaxb.version	istack-commons-runtime
+com.sun.xml.bind	4.0.5	imported	glassfish-jaxb.version	jaxb-core jaxb-core:jar:sources jaxb-impl jaxb-impl:jar:sources jaxb-jxc jaxb-jxc:jar:sources jaxb-osgi jaxb-xjc jaxb-xjc:jar:sources
+com.sun.xml.fastinfoset	2.1.1	imported	glassfish-jaxb.version	FastInfoset FastInfoset:jar:sources
+com.sun.xml.messaging.saaj	3.0.4	own	saaj-impl.version	saaj-impl
+com.unboundid	6.0.11	own	unboundid-ldapsdk.version	unboundid-ldapsdk
+com.zaxxer	5.0.1	own	hikaricp.version	HikariCP
+commons-codec	1.16.1	own	commons-codec.version	commons-codec
+commons-pool	1.6	own	commons-pool.version	commons-pool
+io.asyncer	1.0.6	own	r2dbc-mysql.version	r2dbc-mysql
+io.dropwizard.metrics	4.2.27	imported	dropwizard-metrics.version	metrics-annotation metrics-caffeine metrics-caffeine3 metrics-collectd metrics-core metrics-ehcache metrics-graphite metrics-healthchecks metrics-httpasyncclient metrics-httpclient metrics-httpclient5 metrics-jakarta-servlet metrics-jakarta-servlet6 metrics-jakarta-servlets metrics-jcache metrics-jdbi metrics-jdbi3 metrics-jersey2 metrics-jersey3 metrics-jersey31 metrics-jetty10 metrics-jetty11 metrics-jetty12 metrics-jetty12-ee10 metrics-jetty9 metrics-jmx metrics-json metrics-jvm metrics-log4j2 metrics-logback metrics-logback13 metrics-logback14 metrics-logback15 metrics-servlet metrics-servlets
+io.lettuce	6.3.2.RELEASE	own	lettuce.version	lettuce-core
+io.micrometer	1.12.9	imported	micrometer.version	micrometer-commons micrometer-core micrometer-jakarta9 micrometer-jetty11 micrometer-observation micrometer-observation-test micrometer-registry-appoptics micrometer-registry-atlas micrometer-registry-azure-monitor micrometer-registry-cloudwatch micrometer-registry-cloudwatch2 micrometer-registry-datadog micrometer-registry-dynatrace micrometer-registry-elastic micrometer-registry-ganglia micrometer-registry-graphite micrometer-registry-health micrometer-registry-humio micrometer-registry-influx micrometer-registry-jmx micrometer-registry-kairos micrometer-registry-new-relic micrometer-registry-opentsdb micrometer-registry-otlp micrometer-registry-prometheus micrometer-registry-signalfx micrometer-registry-statsd micrometer-registry-wavefront micrometer-test
+io.micrometer	1.12.9	own	micrometer.version	micrometer-registry-stackdriver
+io.micrometer	1.2.9	imported	micrometer-tracing.version	docs micrometer-tracing micrometer-tracing-bridge-brave micrometer-tracing-bridge-otel micrometer-tracing-integration-test micrometer-tracing-reporter-wavefront micrometer-tracing-test
+io.netty	2.0.65.Final	imported	netty.version	netty-tcnative-boringssl-static netty-tcnative-boringssl-static:jar:linux-aarch_64 netty-tcnative-boringssl-static:jar:linux-x86_64 netty-tcnative-boringssl-static:jar:osx-aarch_64 netty-tcnative-boringssl-static:jar:osx-x86_64 netty-tcnative-boringssl-static:jar:windows-x86_64 netty-tcnative-classes netty-tcnative:jar:linux-aarch_64-fedora netty-tcnative:jar:linux-x86_64 netty-tcnative:jar:linux-x86_64-fedora netty-tcnative:jar:osx-x86_64
+io.netty	4.1.112.Final	imported	netty.version	netty-all netty-buffer netty-codec netty-codec-dns netty-codec-haproxy netty-codec-http netty-codec-http2 netty-codec-memcache netty-codec-mqtt netty-codec-redis netty-codec-smtp netty-codec-socks netty-codec-stomp netty-codec-xml netty-common netty-dev-tools netty-example netty-handler netty-handler-proxy netty-handler-ssl-ocsp netty-resolver netty-resolver-dns netty-resolver-dns-classes-macos netty-resolver-dns-native-macos netty-resolver-dns-native-macos:jar:osx-aarch_64 netty-resolver-dns-native-macos:jar:osx-x86_64 netty-transport netty-transport-classes-epoll netty-transport-classes-kqueue netty-transport-native-epoll netty-transport-native-epoll:jar:linux-aarch_64 netty-transport-native-epoll:jar:linux-riscv64 netty-transport-native-epoll:jar:linux-x86_64 netty-transport-native-kqueue netty-transport-native-kqueue:jar:osx-aarch_64 netty-transport-native-kqueue:jar:osx-x86_64 netty-transport-native-unix-common netty-transport-native-unix-common:jar:linux-aarch_64 netty-transport-native-unix-common:jar:linux-riscv64 netty-transport-native-unix-common:jar:linux-x86_64 netty-transport-native-unix-common:jar:osx-aarch_64 netty-transport-native-unix-common:jar:osx-x86_64 netty-transport-rxtx netty-transport-sctp netty-transport-udt
+io.opentelemetry	1.17.0	imported	opentelemetry.version	opentelemetry-exporter-jaeger-proto
+io.opentelemetry	1.18.0	imported	opentelemetry.version	opentelemetry-extension-annotations
+io.opentelemetry	1.19.0	imported	opentelemetry.version	opentelemetry-sdk-extension-aws opentelemetry-sdk-extension-resources
+io.opentelemetry	1.20.1	imported	opentelemetry.version	opentelemetry-extension-aws
+io.opentelemetry	1.31.0	imported	opentelemetry.version	opentelemetry-api opentelemetry-context opentelemetry-exporter-common opentelemetry-exporter-jaeger opentelemetry-exporter-jaeger-thrift opentelemetry-exporter-logging opentelemetry-exporter-logging-otlp opentelemetry-exporter-otlp opentelemetry-exporter-otlp-common opentelemetry-exporter-sender-grpc-managed-channel opentelemetry-exporter-sender-okhttp opentelemetry-exporter-zipkin opentelemetry-extension-kotlin opentelemetry-extension-trace-propagators opentelemetry-opentracing-shim opentelemetry-sdk opentelemetry-sdk-common opentelemetry-sdk-extension-autoconfigure opentelemetry-sdk-extension-autoconfigure-spi opentelemetry-sdk-extension-jaeger-remote-sampler opentelemetry-sdk-logs opentelemetry-sdk-metrics opentelemetry-sdk-testing opentelemetry-sdk-trace
+io.projectreactor	1.1.9	imported	reactor-bom.version	reactor-core-micrometer
+io.projectreactor	3.6.9	imported	reactor-bom.version	reactor-core reactor-test reactor-tools
+io.projectreactor.addons	0.1.8	imported	reactor-bom.version	reactor-pool-micrometer
+io.projectreactor.addons	1.0.8	imported	reactor-bom.version	reactor-pool
+io.projectreactor.addons	3.5.2	imported	reactor-bom.version	reactor-adapter reactor-extra
+io.projectreactor.kafka	1.3.23	imported	reactor-bom.version	reactor-kafka
+io.projectreactor.kotlin	1.2.3	imported	reactor-bom.version	reactor-kotlin-extensions
+io.projectreactor.netty	1.1.22	imported	reactor-bom.version	reactor-netty reactor-netty-core reactor-netty-http reactor-netty-http-brave
+io.prometheus	0.16.0	imported	prometheus-client.version	simpleclient simpleclient_caffeine simpleclient_common simpleclient_dropwizard simpleclient_graphite_bridge simpleclient_guava simpleclient_hibernate simpleclient_hotspot simpleclient_httpserver simpleclient_jetty simpleclient_jetty_jdk8 simpleclient_log4j simpleclient_log4j2 simpleclient_logback simpleclient_pushgateway simpleclient_servlet simpleclient_servlet_jakarta simpleclient_spring_boot simpleclient_spring_web simpleclient_tracer_common simpleclient_tracer_otel simpleclient_tracer_otel_agent simpleclient_vertx
+io.r2dbc	1.0.0.RELEASE	own	r2dbc-h2.version	r2dbc-h2
+io.r2dbc	1.0.0.RELEASE	own	r2dbc-spi.version	r2dbc-spi
+io.r2dbc	1.0.1.RELEASE	own	r2dbc-pool.version	r2dbc-pool
+io.r2dbc	1.0.2.RELEASE	own	r2dbc-mssql.version	r2dbc-mssql
+io.r2dbc	1.1.5.RELEASE	own	r2dbc-proxy.version	r2dbc-proxy
+io.reactivex.rxjava3	3.1.9	own	rxjava3.version	rxjava
+io.rest-assured	5.3.2	imported	rest-assured.version	json-path json-schema-validator kotlin-extensions rest-assured rest-assured-all rest-assured-common scala-support spring-commons spring-mock-mvc spring-mock-mvc-kotlin-extensions spring-web-test-client xml-path
+io.rsocket	1.1.3	imported	rsocket.version	rsocket-core rsocket-load-balancer rsocket-micrometer rsocket-test rsocket-transport-local rsocket-transport-netty
+io.spring.gradle	1.1.6	own	dependency-management-plugin.version	dependency-management-plugin
+io.undertow	2.3.13.Final	own	undertow.version	undertow-core undertow-servlet undertow-websockets-jsr
+io.zipkin.brave	5.16.0	imported	brave.version	brave brave-context-jfr brave-context-log4j12 brave-context-log4j2 brave-context-rxjava2 brave-context-slf4j brave-instrumentation-dubbo brave-instrumentation-dubbo-rpc brave-instrumentation-grpc brave-instrumentation-http brave-instrumentation-http-tests brave-instrumentation-httpasyncclient brave-instrumentation-httpclient brave-instrumentation-jaxrs2 brave-instrumentation-jersey-server brave-instrumentation-jms brave-instrumentation-jms-jakarta brave-instrumentation-kafka-clients brave-instrumentation-kafka-streams brave-instrumentation-messaging brave-instrumentation-mongodb brave-instrumentation-mysql brave-instrumentation-mysql6 brave-instrumentation-mysql8 brave-instrumentation-netty-codec-http brave-instrumentation-okhttp3 brave-instrumentation-p6spy brave-instrumentation-rpc brave-instrumentation-servlet brave-instrumentation-servlet-jakarta brave-instrumentation-sparkjava brave-instrumentation-spring-rabbit brave-instrumentation-spring-web brave-instrumentation-spring-webmvc brave-instrumentation-vertx-web brave-spring-beans brave-tests
+io.zipkin.proto3	1.0.0	imported		zipkin-proto3
+io.zipkin.reporter2	2.16.3	imported		zipkin-reporter zipkin-reporter-brave zipkin-reporter-metrics-micrometer zipkin-reporter-spring-beans zipkin-sender-activemq-client zipkin-sender-amqp-client zipkin-sender-kafka zipkin-sender-kafka08 zipkin-sender-libthrift zipkin-sender-okhttp3 zipkin-sender-urlconnection
+io.zipkin.zipkin2	2.23.2	imported	brave.version	zipkin
+jakarta.activation	2.1.3	own	jakarta-activation.version	jakarta.activation-api
+jakarta.annotation	2.1.1	own	jakarta-annotation.version	jakarta.annotation-api
+jakarta.jms	3.1.0	own	jakarta-jms.version	jakarta.jms-api
+jakarta.json	2.1.3	own	jakarta-json.version	jakarta.json-api
+jakarta.json.bind	3.0.1	own	jakarta-json-bind.version	jakarta.json.bind-api
+jakarta.mail	2.1.3	own	jakarta-mail.version	jakarta.mail-api
+jakarta.management.j2ee	1.1.4	own	jakarta-management.version	jakarta.management.j2ee-api
+jakarta.persistence	3.1.0	own	jakarta-persistence.version	jakarta.persistence-api
+jakarta.servlet	6.0.0	own	jakarta-servlet.version	jakarta.servlet-api
+jakarta.servlet.jsp.jstl	3.0.1	own	jakarta-servlet-jsp-jstl.version	jakarta.servlet.jsp.jstl-api
+jakarta.transaction	2.0.1	own	jakarta-transaction.version	jakarta.transaction-api
+jakarta.validation	3.0.2	own	jakarta-validation.version	jakarta.validation-api
+jakarta.websocket	2.1.1	own	jakarta-websocket.version	jakarta.websocket-api jakarta.websocket-client-api
+jakarta.ws.rs	3.1.0	own	jakarta-ws-rs.version	jakarta.ws.rs-api
+jakarta.xml.bind	4.0.2	imported	glassfish-jaxb.version	jakarta.xml.bind-api:jar:sources
+jakarta.xml.bind	4.0.2	own	jakarta-xml-bind.version	jakarta.xml.bind-api
+jakarta.xml.soap	3.0.2	own	jakarta-xml-soap.version	jakarta.xml.soap-api
+jakarta.xml.ws	4.0.2	own	jakarta-xml-ws.version	jakarta.xml.ws-api
+javax.cache	1.1.1	own	javax-cache.version	cache-api
+javax.money	1.1	own	javax-money.version	money-api
+jaxen	2.0.0	own	jaxen.version	jaxen
+junit	4.13.2	own	junit.version	junit
+net.bytebuddy	1.14.19	own	byte-buddy.version	byte-buddy byte-buddy-agent
+net.minidev	2.5.1	own	json-smart.version	json-smart
+net.sourceforge.htmlunit	2.70.0	own	htmlunit.version	htmlunit
+net.sourceforge.jtds	1.3.1	own	jtds.version	jtds
+net.sourceforge.nekohtml	1.9.22	own	nekohtml.version	nekohtml
+nz.net.ultraq.thymeleaf	3.3.0	own	thymeleaf-layout-dialect.version	thymeleaf-layout-dialect
+org.apache.activemq	2.31.2	own	artemis.version	artemis-amqp-protocol artemis-commons artemis-core-client artemis-jakarta-client artemis-jakarta-server artemis-jakarta-service-extensions artemis-jdbc-store artemis-journal artemis-quorum-api artemis-selector artemis-server artemis-service-extensions
+org.apache.activemq	5.18.5	own	activemq.version	activemq-amqp activemq-blueprint activemq-broker activemq-client activemq-client-jakarta activemq-console activemq-http activemq-jaas activemq-jdbc-store activemq-jms-pool activemq-kahadb-store activemq-karaf activemq-log4j-appender activemq-mqtt activemq-openwire-generator activemq-openwire-legacy activemq-osgi activemq-partition activemq-pool activemq-ra activemq-run activemq-runtime-config activemq-shiro activemq-spring activemq-stomp activemq-web
+org.apache.commons	2.10.0	own	commons-dbcp2.version	commons-dbcp2
+org.apache.commons	2.12.0	own	commons-pool2.version	commons-pool2
+org.apache.commons	3.13.0	own	commons-lang3.version	commons-lang3
+org.apache.derby	10.16.1.1	own	derby.version	derby derbyclient derbynet derbyoptionaltools derbyshared derbytools
+org.apache.groovy	4.0.22	imported	groovy.version	groovy groovy-ant groovy-astbuilder groovy-cli-commons groovy-cli-picocli groovy-console groovy-contracts groovy-datetime groovy-dateutil groovy-docgenerator groovy-ginq groovy-groovydoc groovy-groovysh groovy-jmx groovy-json groovy-jsr223 groovy-macro groovy-macro-library groovy-nio groovy-servlet groovy-sql groovy-swing groovy-templates groovy-test groovy-test-junit5 groovy-testng groovy-toml groovy-typecheckers groovy-xml groovy-yaml
+org.apache.httpcomponents	4.1.5	own	httpasyncclient.version	httpasyncclient
+org.apache.httpcomponents	4.4.16	own	httpcore.version	httpcore httpcore-nio
+org.apache.httpcomponents.client5	5.2.3	own	httpclient5.version	httpclient5 httpclient5-cache httpclient5-fluent httpclient5-win
+org.apache.httpcomponents.core5	5.2.5	own	httpcore5.version	httpcore5 httpcore5-h2 httpcore5-reactive
+org.apache.kafka	3.6.2	own	kafka.version	connect connect-api connect-basic-auth-extension connect-file connect-json connect-mirror connect-mirror-client connect-runtime connect-transforms generator kafka-clients kafka-clients:jar:test kafka-log4j-appender kafka-metadata kafka-raft kafka-server-common kafka-server-common:jar:test kafka-shell kafka-storage kafka-storage-api kafka-streams kafka-streams-scala_2.12 kafka-streams-scala_2.13 kafka-streams-test-utils kafka-tools kafka_2.12 kafka_2.12:jar:test kafka_2.13 kafka_2.13:jar:test trogdor
+org.apache.logging.log4j	2.21.1	imported	log4j2.version	log4j-1.2-api log4j-api log4j-api-test log4j-appserver log4j-cassandra log4j-core log4j-core-test log4j-couchdb log4j-docker log4j-flume-ng log4j-iostreams log4j-jakarta-smtp log4j-jakarta-web log4j-jcl log4j-jmx-gui log4j-jpa log4j-jpl log4j-jul log4j-kubernetes log4j-layout-template-json log4j-mongodb3 log4j-mongodb4 log4j-slf4j-impl log4j-slf4j2-impl log4j-spring-boot log4j-spring-cloud-config-client log4j-taglib log4j-to-jul log4j-to-slf4j log4j-web
+org.apache.maven.plugin-tools	3.9.0	imported		maven-plugin-annotations
+org.apache.pulsar	0.5.7	own	pulsar-reactive.version	pulsar-client-reactive-adapter pulsar-client-reactive-api pulsar-client-reactive-jackson pulsar-client-reactive-producer-cache-caffeine pulsar-client-reactive-producer-cache-caffeine-shaded
+org.apache.pulsar	3.1.3	own	pulsar.version	bouncy-castle-bc bouncy-castle-bcfips pulsar-client pulsar-client-1x pulsar-client-1x-base pulsar-client-2x-shaded pulsar-client-admin pulsar-client-admin-api pulsar-client-admin-original pulsar-client-all pulsar-client-api pulsar-client-auth-athenz pulsar-client-auth-sasl pulsar-client-messagecrypto-bc pulsar-client-original pulsar-client-tools pulsar-client-tools-api pulsar-common pulsar-config-validation pulsar-functions-api pulsar-functions-proto pulsar-functions-utils pulsar-io pulsar-io-aerospike pulsar-io-alluxio pulsar-io-aws pulsar-io-batch-data-generator pulsar-io-batch-discovery-triggerers pulsar-io-canal pulsar-io-cassandra pulsar-io-common pulsar-io-core pulsar-io-data-generator pulsar-io-debezium pulsar-io-debezium-core pulsar-io-debezium-mongodb pulsar-io-debezium-mssql pulsar-io-debezium-mysql pulsar-io-debezium-oracle pulsar-io-debezium-postgres pulsar-io-dynamodb pulsar-io-elastic-search pulsar-io-file pulsar-io-flume pulsar-io-hbase pulsar-io-hdfs2 pulsar-io-hdfs3 pulsar-io-http pulsar-io-influxdb pulsar-io-jdbc pulsar-io-jdbc-clickhouse pulsar-io-jdbc-core pulsar-io-jdbc-mariadb pulsar-io-jdbc-openmldb pulsar-io-jdbc-postgres pulsar-io-jdbc-sqlite pulsar-io-kafka pulsar-io-kafka-connect-adaptor pulsar-io-kafka-connect-adaptor-nar pulsar-io-kinesis pulsar-io-mongo pulsar-io-netty pulsar-io-nsq pulsar-io-rabbitmq pulsar-io-redis pulsar-io-solr pulsar-io-twitter pulsar-metadata pulsar-presto-connector pulsar-presto-connector-original pulsar-sql pulsar-transaction-common pulsar-websocket
+org.apache.tomcat	10.1.28	own	tomcat.version	tomcat-annotations-api tomcat-jdbc tomcat-jsp-api
+org.apache.tomcat.embed	10.1.28	own	tomcat.version	tomcat-embed-core tomcat-embed-el tomcat-embed-jasper tomcat-embed-websocket
+org.aspectj	1.9.22.1	own	aspectj.version	aspectjrt aspectjtools aspectjweaver
+org.assertj	3.24.2	imported	assertj.version	assertj-core assertj-guava
+org.awaitility	4.2.2	own	awaitility.version	awaitility awaitility-groovy awaitility-kotlin awaitility-scala
+org.cache2k	2.6.1.Final	own	cache2k.version	cache2k-api cache2k-config cache2k-core cache2k-jcache cache2k-micrometer cache2k-spring
+org.codehaus.janino	3.1.12	own	janino.version	commons-compiler commons-compiler-jdk janino
+org.crac	1.4.0	own	crac.version	crac
+org.eclipse	3.0.4	own	yasson.version	yasson
+org.eclipse.angus	2.0.2	imported	glassfish-jaxb.version	angus-activation
+org.eclipse.angus	2.0.3	own	angus-mail.version	angus-core angus-mail dsn gimap imap jakarta.mail logging-mailhandler pop3 smtp
+org.eclipse.jetty	12.0.12	imported	jetty.version	jetty-alpn-client jetty-alpn-conscrypt-client jetty-alpn-conscrypt-server jetty-alpn-java-client jetty-alpn-java-server jetty-alpn-server jetty-client jetty-deploy jetty-http jetty-http-spi jetty-http-tools jetty-io jetty-jmx jetty-jndi jetty-keystore jetty-openid jetty-osgi jetty-plus jetty-proxy jetty-rewrite jetty-security jetty-server jetty-session jetty-slf4j-impl jetty-start jetty-unixdomain-server jetty-util jetty-util-ajax jetty-xml
+org.eclipse.jetty	4.0.6	own	jetty-reactive-httpclient.version	jetty-reactive-httpclient
+org.eclipse.jetty.demos	12.0.12	imported	jetty.version	jetty-demo-handler
+org.eclipse.jetty.ee10	12.0.12	imported	jetty.version	jetty-ee10-annotations jetty-ee10-apache-jsp jetty-ee10-cdi jetty-ee10-fcgi-proxy jetty-ee10-glassfish-jstl jetty-ee10-jaspi jetty-ee10-jndi jetty-ee10-jspc-maven-plugin jetty-ee10-maven-plugin jetty-ee10-plus jetty-ee10-proxy jetty-ee10-quickstart jetty-ee10-runner jetty-ee10-servlet jetty-ee10-servlets jetty-ee10-webapp
+org.eclipse.jetty.ee10.osgi	12.0.12	imported	jetty.version	jetty-ee10-osgi-alpn jetty-ee10-osgi-boot jetty-ee10-osgi-boot-jsp
+org.eclipse.jetty.ee10.websocket	12.0.12	imported	jetty.version	jetty-ee10-websocket-jakarta-client jetty-ee10-websocket-jakarta-client-webapp jetty-ee10-websocket-jakarta-common jetty-ee10-websocket-jakarta-server jetty-ee10-websocket-jetty-client-webapp jetty-ee10-websocket-jetty-server jetty-ee10-websocket-servlet
+org.eclipse.jetty.fcgi	12.0.12	imported	jetty.version	jetty-fcgi-client jetty-fcgi-proxy jetty-fcgi-server
+org.eclipse.jetty.http2	12.0.12	imported	jetty.version	jetty-http2-client jetty-http2-client-transport jetty-http2-common jetty-http2-hpack jetty-http2-server
+org.eclipse.jetty.http3	12.0.12	imported	jetty.version	jetty-http3-client jetty-http3-client-transport jetty-http3-common jetty-http3-qpack jetty-http3-server
+org.eclipse.jetty.quic	12.0.12	imported	jetty.version	jetty-quic-client jetty-quic-common jetty-quic-quiche-common jetty-quic-quiche-foreign jetty-quic-quiche-jna jetty-quic-server
+org.eclipse.jetty.websocket	12.0.12	imported	jetty.version	jetty-websocket-core-client jetty-websocket-core-common jetty-websocket-core-server jetty-websocket-jetty-api jetty-websocket-jetty-client jetty-websocket-jetty-common jetty-websocket-jetty-server
+org.ehcache	3.10.8	own	ehcache3.version	ehcache ehcache-clustered ehcache-transactions ehcache-transactions:jar:jakarta ehcache:jar:jakarta
+org.elasticsearch.client	8.10.4	own	elasticsearch-client.version	elasticsearch-rest-client elasticsearch-rest-client-sniffer
+org.firebirdsql.jdbc	5.0.5.java11	own	jaybird.version	jaybird
+org.flywaydb	9.22.3	own	flyway.version	flyway-core flyway-database-oracle flyway-firebird flyway-mysql flyway-sqlserver
+org.freemarker	2.3.33	own	freemarker.version	freemarker
+org.glassfish.jaxb	4.0.5	imported	glassfish-jaxb.version	codemodel codemodel:jar:sources jaxb-core jaxb-core:jar:sources jaxb-jxc jaxb-jxc:jar:sources jaxb-runtime jaxb-runtime:jar:sources jaxb-xjc jaxb-xjc:jar:sources txw2 txw2:jar:sources xsom xsom:jar:sources
+org.glassfish.jersey.bundles	3.1.8	imported	jersey.version	jaxrs-ri
+org.glassfish.jersey.connectors	3.1.8	imported	jersey.version	jersey-apache-connector jersey-apache5-connector jersey-grizzly-connector jersey-helidon-connector jersey-jdk-connector jersey-jetty-connector jersey-jetty-http2-connector jersey-jetty11-connector jersey-jnh-connector jersey-netty-connector
+org.glassfish.jersey.containers	3.1.8	imported	jersey.version	jersey-container-grizzly2-http jersey-container-grizzly2-servlet jersey-container-jdk-http jersey-container-jetty-http jersey-container-jetty-http2 jersey-container-jetty-servlet jersey-container-jetty11-http jersey-container-netty-http jersey-container-servlet jersey-container-servlet-core jersey-container-simple-http
+org.glassfish.jersey.containers.glassfish	3.1.8	imported	jersey.version	jersey-gf-ejb
+org.glassfish.jersey.core	3.1.8	imported	jersey.version	jersey-client jersey-common jersey-server
+org.glassfish.jersey.ext	3.1.8	imported	jersey.version	jersey-bean-validation jersey-declarative-linking jersey-entity-filtering jersey-metainf-services jersey-micrometer jersey-mvc jersey-mvc-bean-validation jersey-mvc-freemarker jersey-mvc-jsp jersey-mvc-mustache jersey-proxy-client jersey-spring6 jersey-wadl-doclet
+org.glassfish.jersey.ext.cdi	3.1.8	imported	jersey.version	jersey-cdi-rs-inject jersey-cdi1x jersey-cdi1x-ban-custom-hk2-binding jersey-cdi1x-servlet jersey-cdi1x-transaction jersey-cdi1x-validation jersey-weld2-se
+org.glassfish.jersey.ext.microprofile	3.1.8	imported	jersey.version	jersey-mp-config jersey-mp-rest-client
+org.glassfish.jersey.ext.rx	3.1.8	imported	jersey.version	jersey-rx-client-guava jersey-rx-client-rxjava jersey-rx-client-rxjava2
+org.glassfish.jersey.inject	3.1.8	imported	jersey.version	jersey-cdi2-se jersey-hk2
+org.glassfish.jersey.media	3.1.8	imported	jersey.version	jersey-media-jaxb jersey-media-json-binding jersey-media-json-gson jersey-media-json-jackson jersey-media-json-jettison jersey-media-json-processing jersey-media-kryo jersey-media-moxy jersey-media-multipart jersey-media-sse
+org.glassfish.jersey.security	3.1.8	imported	jersey.version	oauth1-client oauth1-server oauth1-signature oauth2-client
+org.glassfish.jersey.test-framework	3.1.8	imported	jersey.version	jersey-test-framework-core jersey-test-framework-util
+org.glassfish.jersey.test-framework.providers	3.1.8	imported	jersey.version	jersey-test-framework-provider-bundle:pom: jersey-test-framework-provider-external jersey-test-framework-provider-grizzly2 jersey-test-framework-provider-inmemory jersey-test-framework-provider-jdk-http jersey-test-framework-provider-jetty jersey-test-framework-provider-jetty-http2 jersey-test-framework-provider-netty jersey-test-framework-provider-simple
+org.glassfish.web	3.0.1	own	glassfish-jstl.version	jakarta.servlet.jsp.jstl
+org.hamcrest	2.2	own	hamcrest.version	hamcrest hamcrest-core hamcrest-library
+org.hibernate.orm	6.4.10.Final	own	hibernate.version	hibernate-agroal hibernate-ant hibernate-c3p0 hibernate-community-dialects hibernate-core hibernate-envers hibernate-graalvm hibernate-hikaricp hibernate-jcache hibernate-jpamodelgen hibernate-micrometer hibernate-proxool hibernate-spatial hibernate-testing hibernate-vibur
+org.hibernate.validator	8.0.1.Final	own	hibernate-validator.version	hibernate-validator hibernate-validator-annotation-processor
+org.hsqldb	2.7.3	own	hsqldb.version	hsqldb
+org.infinispan	14.0.15.Final	imported	infinispan.version	infinispan-console
+org.infinispan	14.0.30.Final	imported	infinispan.version	infinispan-anchored-keys infinispan-api infinispan-cachestore-jdbc infinispan-cachestore-jdbc-common infinispan-cachestore-jdbc-common-jakarta infinispan-cachestore-jdbc-jakarta infinispan-cachestore-remote infinispan-cachestore-rocksdb infinispan-cachestore-sql infinispan-cdi-common infinispan-cdi-common-jakarta infinispan-cdi-embedded infinispan-cdi-embedded-jakarta infinispan-cdi-remote infinispan-cdi-remote-jakarta infinispan-checkstyle infinispan-cli-client infinispan-cli-client-jakarta infinispan-client-hotrod infinispan-client-hotrod-jakarta infinispan-client-rest infinispan-client-rest-jakarta infinispan-cloudevents-integration infinispan-clustered-counter infinispan-clustered-lock infinispan-commons infinispan-commons-jakarta infinispan-commons-test infinispan-component-annotations infinispan-component-processor infinispan-core infinispan-core-jakarta infinispan-extended-statistics infinispan-hibernate-cache-commons infinispan-hibernate-cache-spi infinispan-hibernate-cache-v60 infinispan-hibernate-cache-v62 infinispan-hotrod infinispan-hotrod-jakarta infinispan-jboss-marshalling infinispan-jcache infinispan-jcache-commons infinispan-jcache-remote infinispan-key-value-store-client infinispan-logging-annotations infinispan-logging-processor infinispan-marshaller-kryo infinispan-marshaller-kryo-bundle infinispan-marshaller-protostuff infinispan-marshaller-protostuff-bundle infinispan-multimap infinispan-multimap-jakarta infinispan-objectfilter infinispan-query infinispan-query-core infinispan-query-dsl infinispan-query-jakarta infinispan-remote-query-client infinispan-remote-query-server infinispan-scripting infinispan-server-core infinispan-server-hotrod infinispan-server-hotrod-jakarta infinispan-server-memcached infinispan-server-resp infinispan-server-rest infinispan-server-router infinispan-server-runtime infinispan-server-runtime:jar:loader infinispan-server-testdriver-core infinispan-server-testdriver-core-jakarta infinispan-server-testdriver-junit4 infinispan-server-testdriver-junit5 infinispan-spring-boot-starter-embedded infinispan-spring-boot-starter-remote infinispan-spring-boot3-starter-embedded infinispan-spring-boot3-starter-remote infinispan-spring5-common infinispan-spring5-embedded infinispan-spring5-remote infinispan-spring6-common infinispan-spring6-embedded infinispan-spring6-remote infinispan-tasks infinispan-tasks-api infinispan-tools infinispan-tools-jakarta
+org.infinispan.protostream	4.6.5.Final	imported	infinispan.version	protostream protostream-processor protostream-types
+org.influxdb	2.23	own	influxdb-java.version	influxdb-java
+org.jboss.logging	3.5.3.Final	own	jboss-logging.version	jboss-logging
+org.jdom	2.0.6.1	own	jdom2.version	jdom2
+org.jetbrains.kotlin	1.9.25	imported	kotlin.version	kotlin-compiler kotlin-compiler-embeddable kotlin-daemon-client kotlin-main-kts kotlin-osgi-bundle kotlin-reflect kotlin-script-runtime kotlin-scripting-common kotlin-scripting-ide-services kotlin-scripting-jvm kotlin-scripting-jvm-host kotlin-stdlib kotlin-stdlib-common kotlin-stdlib-jdk7 kotlin-stdlib-jdk8 kotlin-stdlib-js kotlin-test kotlin-test-annotations-common kotlin-test-common kotlin-test-js kotlin-test-junit kotlin-test-junit5 kotlin-test-testng
+org.jetbrains.kotlinx	1.6.3	imported	kotlin-serialization.version	kotlinx-serialization-cbor kotlinx-serialization-cbor-jvm kotlinx-serialization-core kotlinx-serialization-core-jvm kotlinx-serialization-hocon kotlinx-serialization-json kotlinx-serialization-json-jvm kotlinx-serialization-json-okio kotlinx-serialization-json-okio-jvm kotlinx-serialization-properties kotlinx-serialization-properties-jvm kotlinx-serialization-protobuf kotlinx-serialization-protobuf-jvm
+org.jetbrains.kotlinx	1.7.3	imported	kotlin-coroutines.version	kotlinx-coroutines-android kotlinx-coroutines-core kotlinx-coroutines-core-jvm kotlinx-coroutines-debug kotlinx-coroutines-guava kotlinx-coroutines-javafx kotlinx-coroutines-jdk8 kotlinx-coroutines-jdk9 kotlinx-coroutines-play-services kotlinx-coroutines-reactive kotlinx-coroutines-reactor kotlinx-coroutines-rx2 kotlinx-coroutines-rx3 kotlinx-coroutines-slf4j kotlinx-coroutines-swing kotlinx-coroutines-test kotlinx-coroutines-test-jvm
+org.jooq	3.18.18	own	jooq.version	jooq jooq-codegen jooq-kotlin jooq-meta
+org.junit.jupiter	5.10.3	imported	junit-jupiter.version	junit-jupiter junit-jupiter-api junit-jupiter-engine junit-jupiter-migrationsupport junit-jupiter-params
+org.junit.platform	1.10.3	imported	junit-jupiter.version	junit-platform-commons junit-platform-console junit-platform-engine junit-platform-jfr junit-platform-launcher junit-platform-reporting junit-platform-runner junit-platform-suite junit-platform-suite-api junit-platform-suite-commons junit-platform-suite-engine junit-platform-testkit
+org.junit.vintage	5.10.3	imported	junit-jupiter.version	junit-vintage-engine
+org.jvnet.staxex	2.1.0	imported	glassfish-jaxb.version	stax-ex stax-ex:jar:sources
+org.liquibase	4.24.0	own	liquibase.version	liquibase-cdi liquibase-core
+org.mariadb	1.1.4	own	r2dbc-mariadb.version	r2dbc-mariadb
+org.mariadb.jdbc	3.3.3	own	mariadb.version	mariadb-java-client
+org.messaginghub	3.1.6	own	pooled-jms.version	pooled-jms
+org.mockito	5.7.0	imported	mockito.version	mockito-android mockito-core mockito-errorprone mockito-junit-jupiter mockito-proxy mockito-subclass
+org.mongodb	4.11.3	own	mongodb.version	bson bson-record-codec mongodb-driver-core mongodb-driver-legacy mongodb-driver-reactivestreams mongodb-driver-sync
+org.neo4j.driver	5.23.0	own	neo4j-java-driver.version	neo4j-java-driver
+org.osgi	2.0.0	imported		org.osgi.annotation.bundle
+org.osgi	8.1.0	imported		osgi.annotation
+org.postgresql	1.0.5.RELEASE	own	r2dbc-postgresql.version	r2dbc-postgresql
+org.postgresql	42.6.2	own	postgresql.version	postgresql
+org.projectlombok	1.18.34	own	lombok.version	lombok
+org.quartz-scheduler	2.3.2	own	quartz.version	quartz quartz-jobs
+org.reactivestreams	1.0.4	own	reactive-streams.version	reactive-streams
+org.seleniumhq.selenium	4.13.0	own	selenium-htmlunit.version	htmlunit-driver
+org.seleniumhq.selenium	4.14.1	imported	selenium.version	selenium-api selenium-chrome-driver selenium-chromium-driver selenium-devtools-v116 selenium-devtools-v117 selenium-devtools-v118 selenium-devtools-v85 selenium-edge-driver selenium-firefox-driver selenium-grid selenium-http selenium-ie-driver selenium-java selenium-json selenium-manager selenium-remote-driver selenium-safari-driver selenium-session-map-jdbc selenium-session-map-redis selenium-support
+org.skyscreamer	1.5.3	own	jsonassert.version	jsonassert
+org.slf4j	2.0.16	own	slf4j.version	jcl-over-slf4j jul-to-slf4j log4j-over-slf4j slf4j-api slf4j-ext slf4j-jdk-platform-logging slf4j-jdk14 slf4j-log4j12 slf4j-nop slf4j-reload4j slf4j-simple
+org.springframework	6.1.12	imported	spring-framework.version	spring-aop spring-aspects spring-beans spring-context spring-context-indexer spring-context-support spring-core spring-core-test spring-expression spring-instrument spring-jcl spring-jdbc spring-jms spring-messaging spring-orm spring-oxm spring-r2dbc spring-test spring-tx spring-web spring-webflux spring-webmvc spring-websocket
+org.springframework.amqp	3.1.7	imported	spring-amqp.version	spring-amqp spring-rabbit spring-rabbit-junit spring-rabbit-stream spring-rabbit-test
+org.springframework.batch	5.1.2	imported	spring-batch.version	spring-batch-core spring-batch-infrastructure spring-batch-integration spring-batch-test
+org.springframework.boot	3.2.9	own		spring-boot spring-boot-actuator spring-boot-actuator-autoconfigure spring-boot-autoconfigure spring-boot-autoconfigure-processor spring-boot-buildpack-platform spring-boot-configuration-metadata spring-boot-configuration-processor spring-boot-devtools spring-boot-docker-compose spring-boot-jarmode-layertools spring-boot-loader spring-boot-loader-classic spring-boot-loader-tools spring-boot-properties-migrator spring-boot-starter spring-boot-starter-activemq spring-boot-starter-actuator spring-boot-starter-amqp spring-boot-starter-aop spring-boot-starter-artemis spring-boot-starter-batch spring-boot-starter-cache spring-boot-starter-data-cassandra spring-boot-starter-data-cassandra-reactive spring-boot-starter-data-couchbase spring-boot-starter-data-couchbase-reactive spring-boot-starter-data-elasticsearch spring-boot-starter-data-jdbc spring-boot-starter-data-jpa spring-boot-starter-data-ldap spring-boot-starter-data-mongodb spring-boot-starter-data-mongodb-reactive spring-boot-starter-data-neo4j spring-boot-starter-data-r2dbc spring-boot-starter-data-redis spring-boot-starter-data-redis-reactive spring-boot-starter-data-rest spring-boot-starter-freemarker spring-boot-starter-graphql spring-boot-starter-groovy-templates spring-boot-starter-hateoas spring-boot-starter-integration spring-boot-starter-jdbc spring-boot-starter-jersey spring-boot-starter-jetty spring-boot-starter-jooq spring-boot-starter-json spring-boot-starter-log4j2 spring-boot-starter-logging spring-boot-starter-mail spring-boot-starter-mustache spring-boot-starter-oauth2-authorization-server spring-boot-starter-oauth2-client spring-boot-starter-oauth2-resource-server spring-boot-starter-pulsar spring-boot-starter-pulsar-reactive spring-boot-starter-quartz spring-boot-starter-reactor-netty spring-boot-starter-rsocket spring-boot-starter-security spring-boot-starter-test spring-boot-starter-thymeleaf spring-boot-starter-tomcat spring-boot-starter-undertow spring-boot-starter-validation spring-boot-starter-web spring-boot-starter-web-services spring-boot-starter-webflux spring-boot-starter-websocket spring-boot-test spring-boot-test-autoconfigure spring-boot-testcontainers
+org.springframework.data	3.2.9	imported	spring-data-bom.version	spring-data-commons spring-data-envers spring-data-jdbc spring-data-jpa spring-data-keyvalue spring-data-ldap spring-data-r2dbc spring-data-redis spring-data-relational
+org.springframework.data	4.2.9	imported	spring-data-bom.version	spring-data-cassandra spring-data-mongodb spring-data-rest-core spring-data-rest-hal-explorer spring-data-rest-webmvc
+org.springframework.data	5.2.9	imported	spring-data-bom.version	spring-data-couchbase spring-data-elasticsearch
+org.springframework.data	7.2.9	imported	spring-data-bom.version	spring-data-neo4j
+org.springframework.graphql	1.2.8	own	spring-graphql.version	spring-graphql spring-graphql-test
+org.springframework.hateoas	2.2.4	own	spring-hateoas.version	spring-hateoas
+org.springframework.integration	6.2.8	imported	spring-integration.version	spring-integration-amqp spring-integration-camel spring-integration-cassandra spring-integration-core spring-integration-debezium spring-integration-event spring-integration-feed spring-integration-file spring-integration-ftp spring-integration-graphql spring-integration-groovy spring-integration-hazelcast spring-integration-http spring-integration-ip spring-integration-jdbc spring-integration-jms spring-integration-jmx spring-integration-jpa spring-integration-kafka spring-integration-mail spring-integration-mongodb spring-integration-mqtt spring-integration-r2dbc spring-integration-redis spring-integration-rsocket spring-integration-scripting spring-integration-security spring-integration-sftp spring-integration-smb spring-integration-stomp spring-integration-stream spring-integration-syslog spring-integration-test spring-integration-test-support spring-integration-webflux spring-integration-websocket spring-integration-ws spring-integration-xml spring-integration-xmpp spring-integration-zeromq spring-integration-zip spring-integration-zookeeper
+org.springframework.kafka	3.1.8	own	spring-kafka.version	spring-kafka spring-kafka-test
+org.springframework.ldap	3.2.6	own	spring-ldap.version	spring-ldap-core spring-ldap-ldif-core spring-ldap-odm spring-ldap-test
+org.springframework.pulsar	1.0.9	imported	spring-pulsar.version	spring-pulsar spring-pulsar-cache-provider spring-pulsar-cache-provider-caffeine spring-pulsar-reactive
+org.springframework.restdocs	3.0.1	imported	spring-restdocs.version	spring-restdocs-asciidoctor spring-restdocs-core spring-restdocs-mockmvc spring-restdocs-restassured spring-restdocs-webtestclient
+org.springframework.retry	2.0.8	own	spring-retry.version	spring-retry
+org.springframework.security	1.2.6	own	spring-authorization-server.version	spring-security-oauth2-authorization-server
+org.springframework.security	6.2.6	imported	spring-security.version	spring-security-acl spring-security-aspects spring-security-cas spring-security-config spring-security-core spring-security-crypto spring-security-data spring-security-ldap spring-security-messaging spring-security-oauth2-client spring-security-oauth2-core spring-security-oauth2-jose spring-security-oauth2-resource-server spring-security-rsocket spring-security-saml2-service-provider spring-security-taglibs spring-security-test spring-security-web
+org.springframework.session	3.2.5	imported	spring-session.version	spring-session-core spring-session-data-mongodb spring-session-data-redis spring-session-hazelcast spring-session-jdbc
+org.springframework.ws	4.0.11	imported	spring-ws.version	spring-ws-core spring-ws-security spring-ws-support spring-ws-test spring-xml
+org.testcontainers	1.19.8	imported	testcontainers.version	activemq azure cassandra chromadb clickhouse cockroachdb consul couchbase cratedb database-commons db2 dynalite elasticsearch gcloud hivemq influxdb jdbc junit-jupiter k3s k6 kafka localstack mariadb milvus minio mockserver mongodb mssqlserver mysql neo4j nginx oceanbase ollama openfga oracle-free oracle-xe orientdb postgresql presto pulsar qdrant questdb r2dbc rabbitmq redpanda selenium solace solr spock testcontainers tidb toxiproxy trino vault weaviate yugabytedb
+org.thymeleaf	3.1.2.RELEASE	own	thymeleaf.version	thymeleaf thymeleaf-spring6
+org.thymeleaf.extras	3.1.2.RELEASE	own	thymeleaf-extras-springsecurity.version	thymeleaf-extras-springsecurity6
+org.webjars	0.55	own	webjars-locator-core.version	webjars-locator-core
+org.xerial	3.43.2.2	own	sqlite-jdbc.version	sqlite-jdbc
+org.xmlunit	2.9.1	own	xmlunit2.version	xmlunit-assertj xmlunit-assertj3 xmlunit-core xmlunit-jakarta-jaxb-impl xmlunit-legacy xmlunit-matchers xmlunit-placeholders
+org.yaml	2.2	own	snakeyaml.version	snakeyaml
+redis.clients	5.0.2	own	jedis.version	jedis
+wsdl4j	1.6.3	own	wsdl4j.version	wsdl4j

@@ -14,10 +14,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.json.JsonMapper;
 
-@SpringBootTest
+@SpringBootTest(properties = "upgrade-assistant.allowed-folder=.")
 class GapReporterTests {
 
     private static final String BOOT = "org.springframework.boot";
@@ -208,18 +206,7 @@ class GapReporterTests {
                 .java().result()).isEqualTo(JavaCheck.Result.UNKNOWN);
     }
 
-    // Output and saved data
-
-    @Test
-    void reportIsAvailableAsJson() throws IOException {
-        JsonNode json = JsonMapper.shared().readTree(reporter.toJson(
-                report(parent("3.3.5") + dependency(JACKSON, "jackson-databind", "2.15.0"))));
-        assertThat(json.at("/targetBoot").asString()).isEqualTo("4.2.1");
-        assertThat(json.at("/java/result").asString()).isEqualTo("OK");
-        assertThat(json.at("/gaps/0/current/value").asString()).isEqualTo("2.15.0");
-        assertThat(json.at("/gaps/0/target").asString()).isEqualTo("2.21.9");
-        assertThat(json.at("/gaps/0/gap").asString()).isEqualTo("SET_BY_PROJECT");
-    }
+    // Saved data
 
     @ParameterizedTest
     @ValueSource(strings = {"3.0.0", "3.1.0", "3.2.0", "3.3.0", "3.4.0", "3.5.0"})
@@ -233,7 +220,7 @@ class GapReporterTests {
     private GapReport report(String body) throws IOException {
         Files.writeString(project.resolve("pom.xml"),
                 "<project><groupId>g</groupId><artifactId>app</artifactId><version>1</version>" + body + "</project>");
-        return reporter.report(resolver.resolve(project));
+        return reporter.report(resolver.resolve(project).root());
     }
 
     private VersionGap onlyGap(String body) throws IOException {

@@ -19,6 +19,5 @@ public record GapReport(
         List<VersionGap> gaps,
         List<Dependency> notManagedByBoot,
         List<ExternalPom> notRead,
-        List<String> modulesNotAnalysed,
         List<String> profilesNotApplied) {
 }

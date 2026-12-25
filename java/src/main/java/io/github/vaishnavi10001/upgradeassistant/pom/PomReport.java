@@ -5,12 +5,12 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * What could be learned from a project's root POM and its local parents.
+ * What could be learned from one POM and its local parents.
  *
  * @param properties set by the project or its local parents, with the nearest value winning
  * @param missingParent the first parent that is not in the project, if any
  * @param importedBoms version lists the project imports, nearest first, which are never read
- * @param modulesNotAnalysed submodules named in the root POM
+ * @param modules submodules this POM names
  * @param profilesNotApplied profiles that could change these results in a real build
  */
 public record PomReport(
@@ -22,6 +22,6 @@ public record PomReport(
         List<Dependency> dependencies,
         Optional<ExternalPom> missingParent,
         List<ExternalPom> importedBoms,
-        List<String> modulesNotAnalysed,
+        List<String> modules,
         List<String> profilesNotApplied) {
 }

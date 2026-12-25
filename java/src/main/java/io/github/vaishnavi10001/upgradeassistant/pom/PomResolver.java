@@ -1,9 +1,12 @@
 package io.github.vaishnavi10001.upgradeassistant.pom;
 
 import java.nio.file.Path;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Deque;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -25,25 +28,66 @@ import org.springframework.stereotype.Component;
 @Component
 public class PomResolver {
 
+    static final int MAX_MODULES = 50;
+
     private final PomReader reader;
 
     PomResolver(PomReader reader) {
         this.reader = reader;
     }
 
-    public PomReport resolve(Path projectFolder) {
+    /** Reads the root POM and all its modules. Fails only if the root cannot be read. */
+    public ProjectReport resolve(Path projectFolder) {
         ProjectFiles files = new ProjectFiles(projectFolder);
         Path rootPom = files.findPom(files.root(), "pom.xml").orElseThrow(
                 () -> new PomException("No pom.xml inside the project folder: " + projectFolder));
 
-        Lineage lineage = readLineage(files, rootPom);
+        List<ProjectReport.PomFile> poms = new ArrayList<>();
+        List<ProjectReport.ModuleNotRead> notRead = new ArrayList<>();
+        Set<Path> seen = new HashSet<>(Set.of(rootPom));
+        Deque<Path> waiting = new ArrayDeque<>(List.of(rootPom));
+        while (!waiting.isEmpty()) {
+            Path pom = waiting.remove();
+            PomReport report;
+            try {
+                report = resolvePom(files, pom);
+            } catch (PomException e) {
+                if (pom.equals(rootPom)) {
+                    throw e;
+                }
+                notRead.add(new ProjectReport.ModuleNotRead(files.name(pom), e.getMessage()));
+                continue;
+            }
+            poms.add(new ProjectReport.PomFile(files.name(pom), report));
+            for (String module : report.modules()) {
+                Optional<Path> modulePom = files.findPom(pom.getParent(), module);
+                if (modulePom.isEmpty()) {
+                    notRead.add(new ProjectReport.ModuleNotRead(module,
+                            "named in " + files.name(pom) + " but not found inside the project folder"));
+                } else if (seen.contains(modulePom.get())) {
+                    // Already read or waiting, so modules that name each other cannot loop forever.
+                    continue;
+                } else if (seen.size() > MAX_MODULES) {
+                    notRead.add(new ProjectReport.ModuleNotRead(module,
+                            "only the first " + MAX_MODULES + " modules are read"));
+                } else {
+                    seen.add(modulePom.get());
+                    waiting.add(modulePom.get());
+                }
+            }
+        }
+        return new ProjectReport(List.copyOf(poms), List.copyOf(notRead));
+    }
+
+    private PomReport resolvePom(ProjectFiles files, Path pomFile) {
+        Lineage lineage = readLineage(files, pomFile);
         Model root = lineage.poms().getFirst().pom();
         PropertyResolver properties = new PropertyResolver(mergeProperties(lineage.poms()));
 
-        Map<Key, Version> managed = new HashMap<>();
+        Map<Key, Managed> managed = new HashMap<>();
         Map<Key, ExternalPom> boms = new LinkedHashMap<>();
         for (SourcePom source : lineage.poms()) {
-            Map<Key, Version> managedHere = new HashMap<>();
+            Map<Key, Managed> managedHere = new HashMap<>();
             for (org.apache.maven.model.Dependency entry : managedDependencies(source.pom())) {
                 Key key = Key.of(entry, properties);
                 if ("import".equals(entry.getScope()) && "pom".equals(key.type())) {
@@ -52,8 +96,8 @@ public class PomResolver {
                             "imported version lists are not read"));
                 } else {
                     // As in Maven, the last entry wins within one POM.
-                    managedHere.put(key,
-                            version(entry.getVersion(), "dependency management in " + source.name(), properties));
+                    managedHere.put(key, new Managed(scope(entry, properties),
+                            version(entry.getVersion(), "dependency management in " + source.name(), properties)));
                 }
             }
             // Nearest POM first, so the child's entry wins over its parent's.
@@ -72,11 +116,13 @@ public class PomResolver {
         for (SourcePom source : lineage.poms().reversed()) {
             for (org.apache.maven.model.Dependency entry : source.pom().getDependencies()) {
                 Key key = Key.of(entry, properties);
+                Managed defaults = managed.getOrDefault(key, new Managed("", undeclared));
                 Version version = isBlank(entry.getVersion())
-                        ? managed.getOrDefault(key, undeclared)
+                        ? defaults.version()
                         : version(entry.getVersion(), "dependency in " + source.name(), properties);
-                dependencies.put(key,
-                        new Dependency(key.groupId(), key.artifactId(), key.type(), key.classifier(), version));
+                String scope = scope(entry, properties);
+                dependencies.put(key, new Dependency(key.groupId(), key.artifactId(), key.type(), key.classifier(),
+                        scope.isEmpty() ? defaults.scope() : scope, version));
             }
         }
 
@@ -138,6 +184,10 @@ public class PomResolver {
     private static String version(Model pom) {
         return isBlank(pom.getVersion()) && pom.getParent() != null
                 ? pom.getParent().getVersion() : pom.getVersion();
+    }
+
+    private static String scope(org.apache.maven.model.Dependency entry, PropertyResolver properties) {
+        return isBlank(entry.getScope()) ? "" : properties.resolveOrKeep(entry.getScope());
     }
 
     private static boolean isBlank(String text) {
@@ -241,6 +291,10 @@ public class PomResolver {
                     isBlank(entry.getType()) ? "jar" : properties.resolveOrKeep(entry.getType()),
                     isBlank(entry.getClassifier()) ? "" : properties.resolveOrKeep(entry.getClassifier()));
         }
+    }
+
+    /** What dependency management sets for a library. */
+    private record Managed(String scope, Version version) {
     }
 
     private record SourcePom(String name, Model pom) {

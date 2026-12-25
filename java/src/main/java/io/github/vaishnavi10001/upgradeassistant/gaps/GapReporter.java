@@ -2,6 +2,7 @@ package io.github.vaishnavi10001.upgradeassistant.gaps;
 
 import io.github.vaishnavi10001.upgradeassistant.pom.Dependency;
 import io.github.vaishnavi10001.upgradeassistant.pom.PomReport;
+import io.github.vaishnavi10001.upgradeassistant.pom.ProjectReport;
 import io.github.vaishnavi10001.upgradeassistant.pom.Version;
 import io.github.vaishnavi10001.upgradeassistant.pom.Version.Known;
 import io.github.vaishnavi10001.upgradeassistant.pom.Version.Reason;
@@ -11,7 +12,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 import org.springframework.stereotype.Component;
-import tools.jackson.databind.json.JsonMapper;
 
 /** Compares a project's dependencies with the versions the target Spring Boot release manages. */
 @Component
@@ -19,19 +19,19 @@ public class GapReporter {
 
     public static final String TARGET_BOOT = "4.2.1";
 
-    private final JsonMapper json;
     private final BootVersions target;
 
-    GapReporter(JsonMapper json) {
-        this.json = json;
+    GapReporter() {
         this.target = BootVersions.load(TARGET_BOOT).orElseThrow();
     }
 
-    public String toJson(GapReport report) {
-        return json.writeValueAsString(report);
+    public ProjectGaps report(ProjectReport project) {
+        return new ProjectGaps(
+                project.poms().stream().map(pom -> new ProjectGaps.PomGaps(pom.file(), report(pom.report()))).toList(),
+                project.notRead());
     }
 
-    public GapReport report(PomReport project) {
+    GapReport report(PomReport project) {
         Optional<CurrentBoot> found = CurrentBoot.find(project);
         Version bootVersion = found.map(CurrentBoot::version).orElse(
                 new Unknown(Reason.NOT_DECLARED, "no Spring Boot parent or imported version list was found"));
@@ -54,7 +54,6 @@ public class GapReporter {
                 List.copyOf(gaps),
                 List.copyOf(notManaged),
                 Stream.concat(project.missingParent().stream(), project.importedBoms().stream()).toList(),
-                project.modulesNotAnalysed(),
                 project.profilesNotApplied());
     }
 
@@ -121,6 +120,6 @@ public class GapReporter {
     private static Optional<VersionGap> gap(
             Dependency d, Version current, String target, GapType type, String note) {
         return Optional.of(new VersionGap(
-                d.groupId(), d.artifactId(), d.type(), d.classifier(), current, target, type, note));
+                d.groupId(), d.artifactId(), d.type(), d.classifier(), d.scope(), current, target, type, note));
     }
 }

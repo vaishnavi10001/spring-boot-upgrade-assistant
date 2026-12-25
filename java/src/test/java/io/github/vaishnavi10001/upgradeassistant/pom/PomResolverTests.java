@@ -130,7 +130,7 @@ class PomResolverTests {
 
         assertKnown("lib", "2", "dependency management in parent/pom.xml, through property v");
         assertKnown("inherited", "5", "dependency in parent/pom.xml");
-        assertThat(resolver.resolve(project).missingParent()).isEmpty();
+        assertThat(resolver.resolve(project).root().missingParent()).isEmpty();
     }
 
     @Test
@@ -144,7 +144,7 @@ class PomResolverTests {
     void parentThatIsNotInProjectIsReportedInSeparateFields() throws IOException {
         pom("pom.xml", BOOT_PARENT + dependencies(dependency("lib", null)));
 
-        ExternalPom missing = resolver.resolve(project).missingParent().orElseThrow();
+        ExternalPom missing = resolver.resolve(project).root().missingParent().orElseThrow();
         assertThat(missing.groupId()).isEqualTo("org.springframework.boot");
         assertThat(missing.artifactId()).isEqualTo("spring-boot-starter-parent");
         assertThat(missing.version()).isEqualTo(new Version.Known("3.3.5", "parent of pom.xml"));
@@ -158,7 +158,7 @@ class PomResolverTests {
         pom("pom.xml", LOCAL_PARENT + dependencies(dependency("lib", null)));
 
         assertUnknown("lib", Version.Reason.NOT_DECLARED);
-        assertThat(resolver.resolve(project).missingParent().orElseThrow().whyNotRead()).contains("different");
+        assertThat(resolver.resolve(project).root().missingParent().orElseThrow().whyNotRead()).contains("different");
     }
 
     @Test
@@ -176,19 +176,91 @@ class PomResolverTests {
 
         assertUnknown("lib", Version.Reason.NOT_DECLARED);
         assertKnown("known", "1", "dependency management in pom.xml");
-        assertThat(resolver.resolve(project).importedBoms()).singleElement()
+        assertThat(resolver.resolve(project).root().importedBoms()).singleElement()
                 .satisfies(bom -> assertThat(bom.version()).isEqualTo(new Version.Known("7", "import in pom.xml")));
     }
 
     @Test
-    void listsModulesAndProfilesWithoutApplyingThem() throws IOException {
+    void listsProfilesWithoutApplyingThem() throws IOException {
         pom("pom.xml", "<modules><module>core</module></modules><profiles><profile><id>dev</id>"
                 + dependencies(dependency("lib", "1")) + "</profile></profiles>");
 
-        PomReport report = resolver.resolve(project);
-        assertThat(report.modulesNotAnalysed()).containsExactly("core");
+        PomReport report = resolver.resolve(project).root();
+        assertThat(report.modules()).containsExactly("core");
         assertThat(report.profilesNotApplied()).containsExactly("dev");
         assertThat(report.dependencies()).isEmpty();
+    }
+
+    // Modules
+
+    @Test
+    void readsModulesInsideModules() throws IOException {
+        pom("pom.xml", modules("web") + managed(dependency("lib", "2")));
+        module("web/pom.xml", "app", modules("api") + dependencies(dependency("lib", null)));
+        write("web/api/pom.xml", "<project><groupId>g</groupId><artifactId>api</artifactId></project>");
+
+        ProjectReport report = resolver.resolve(project);
+        assertThat(report.poms()).extracting(ProjectReport.PomFile::file)
+                .containsExactly("pom.xml", "web/pom.xml", "web/api/pom.xml");
+        assertThat(report.poms().get(1).report().dependencies()).singleElement().satisfies(d -> assertThat(d.version())
+                .isEqualTo(new Version.Known("2", "dependency management in pom.xml")));
+        assertThat(report.notRead()).isEmpty();
+    }
+
+    @Test
+    void modulesOutsideProjectAreNotRead() throws IOException {
+        Files.createSymbolicLink(project.resolve("link"), outsideParent());
+        pom("pom.xml", modules("../outside", "link", "missing"));
+
+        ProjectReport report = resolver.resolve(project);
+        assertThat(report.poms()).hasSize(1);
+        assertThat(report.notRead()).extracting(ProjectReport.ModuleNotRead::module)
+                .containsExactly("../outside", "link", "missing");
+    }
+
+    @Test
+    void brokenModuleIsReportedAndOthersAreStillRead() throws IOException {
+        pom("pom.xml", modules("bad", "good"));
+        write("bad/pom.xml", "<project>");
+        module("good/pom.xml", "app", "");
+
+        ProjectReport report = resolver.resolve(project);
+        assertThat(report.poms()).extracting(ProjectReport.PomFile::file).containsExactly("pom.xml", "good/pom.xml");
+        assertThat(report.notRead()).singleElement()
+                .satisfies(m -> assertThat(m.module()).isEqualTo("bad/pom.xml"));
+    }
+
+    @Test
+    void modulesThatNameEachOtherAreReadOnce() throws IOException {
+        pom("pom.xml", modules("web", "web", "."));
+        module("web/pom.xml", "app", modules(".."));
+        assertThat(resolver.resolve(project).poms()).hasSize(2);
+    }
+
+    @Test
+    void modulesOverTheLimitAreReported() throws IOException {
+        String[] names = new String[PomResolver.MAX_MODULES + 2];
+        for (int i = 0; i < names.length; i++) {
+            names[i] = "m" + i;
+            module(names[i] + "/pom.xml", "app", "");
+        }
+        pom("pom.xml", modules(names));
+
+        ProjectReport report = resolver.resolve(project);
+        assertThat(report.poms()).hasSize(PomResolver.MAX_MODULES + 1);
+        assertThat(report.notRead()).hasSize(2);
+    }
+
+    // Scope
+
+    @Test
+    void readsScopeFromDependencyThenDependencyManagement() throws IOException {
+        String managedTest = dependency("lib", "1").replace("</dependency>", "<scope>test</scope></dependency>");
+        pom("pom.xml", managed(managedTest, managedTest.replace("lib", "own"))
+                + dependencies(dependency("lib", null), dependency("plain", "1"),
+                        dependency("own", null).replace("</dependency>", "<scope>runtime</scope></dependency>")));
+        assertThat(resolver.resolve(project).root().dependencies()).extracting(Dependency::scope)
+                .containsExactly("test", "", "runtime");
     }
 
     // Untrusted input
@@ -252,7 +324,7 @@ class PomResolverTests {
         try {
             write("pom.xml", "<!DOCTYPE project SYSTEM \"http://localhost:" + server.getAddress().getPort()
                     + "/x.dtd\"><project><artifactId>app</artifactId></project>");
-            assertThat(resolver.resolve(project).artifactId()).isEqualTo("app");
+            assertThat(resolver.resolve(project).root().artifactId()).isEqualTo("app");
             assertThat(requests).hasValue(0);
         } finally {
             server.stop(0);
@@ -330,6 +402,15 @@ class PomResolverTests {
                 + body + "</project>");
     }
 
+    private void module(String path, String parent, String body) throws IOException {
+        write(path, "<project><parent><groupId>g</groupId><artifactId>" + parent + "</artifactId>"
+                + "<version>1</version></parent><artifactId>module</artifactId>" + body + "</project>");
+    }
+
+    private static String modules(String... names) {
+        return "<modules><module>" + String.join("</module><module>", names) + "</module></modules>";
+    }
+
     private Path outsideParent() throws IOException {
         Path outside = Files.createDirectory(temp.resolve("outside"));
         Files.writeString(outside.resolve("pom.xml"), "<project><groupId>g</groupId><artifactId>parent</artifactId>"
@@ -351,7 +432,7 @@ class PomResolverTests {
     }
 
     private Version versionOf(String artifactId) {
-        return resolver.resolve(project).dependencies().stream()
+        return resolver.resolve(project).root().dependencies().stream()
                 .filter(d -> d.artifactId().equals(artifactId)).findFirst().orElseThrow().version();
     }
 
